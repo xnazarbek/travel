@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Shahrim - Sayohat Gidi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <span class="logo-emoji">🏙️</span> Mening Shahrim
+            </a>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">Asosiy</a></li>
+                    <li><a href="#places">Joylar</a></li>
+                    <li><a href="#reviews">Izohlar</a></li>
+                    <li><a href="#add-review">Fikr qoldirish</a></li>
+                    <li><a href="#" class="btn btn-primary" onclick="openModal('contactModal')">📞 Aloqa</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-btn" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div>
+                <span class="hero-badge">🌟 Eng yaxshi sayohat gidi</span>
+                <h1>Shahringizni <span>kashf eting</span></h1>
+                <p>Eng chiroyli joylar, mazali taomlar va qiziqarli tadbirlar. Mahalliy aholi tavsiya qilgan eng zo'r manzillar!</p>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <a href="#places" class="btn btn-primary">🔍 Joylarni ko'rish</a>
+                    <a href="#add-review" class="btn btn-outline">✍️ Fikr qoldirish</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                🗺️
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PLACES SECTION ========== -->
+    <section class="section" id="places">
+        <div class="section-container">
+            <div class="section-header">
+                <p class="section-label">Mashhur joylar</p>
+                <h2 class="section-title">Qayerga borish kerak?</h2>
+                <p class="section-desc">Shahardagi eng yaxshi restoranlar, parklar, muzeylar va ko'ngilochar markazlar</p>
+            </div>
+
+            <!-- Search -->
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Joy nomini yozing..." oninput="filterPlaces()">
+                <button onclick="filterPlaces()">🔍 Qidirish</button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="filterByCategory('all', this)">🏠 Barchasi</button>
+                <button class="tab-btn" onclick="filterByCategory('restoran', this)">🍽️ Restoranlar</button>
+                <button class="tab-btn" onclick="filterByCategory('park', this)">🌳 Parklar</button>
+                <button class="tab-btn" onclick="filterByCategory('muzey', this)">🏛️ Muzeylar</button>
+                <button class="tab-btn" onclick="filterByCategory('ko\'ngilochar', this)">🎢 Ko'ngilochar</button>
+            </div>
+
+            <!-- Places Grid -->
+            <div class="places-grid" id="placesGrid"></div>
+        </div>
+    </section>
+
+    <!-- ========== REVIEWS SECTION ========== -->
+    <section class="section" id="reviews" style="background: #fff5f5;">
+        <div class="section-container">
+            <div class="section-header">
+                <p class="section-label">OdAMLAR NIMA DEYDI?</p>
+                <h2 class="section-title">So'nggi izohlar</h2>
+            </div>
+            <div class="reviews-grid" id="reviewsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ========== ADD REVIEW ========== -->
+    <section class="section" id="add-review">
+        <div class="section-container">
+            <div class="section-header">
+                <p class="section-label">Fikringiz muhim</p>
+                <h2 class="section-title">Izoh qoldiring</h2>
+            </div>
+            <div class="add-review">
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label>Ismingiz *</label>
+                        <input type="text" id="reviewName" required placeholder="Ismingizni kiriting">
+                    </div>
+                    <div class="form-group">
+                        <label>Joy nomi *</label>
+                        <select id="reviewPlace" required>
+                            <option value="">Joyni tanlang</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Bahongiz</label>
+                        <div class="star-rating" id="starRating">
+                            <i class="fas fa-star" data-value="1" onclick="setRating(1)"></i>
+                            <i class="fas fa-star" data-value="2" onclick="setRating(2)"></i>
+                            <i class="fas fa-star" data-value="3" onclick="setRating(3)"></i>
+                            <i class="fas fa-star" data-value="4" onclick="setRating(4)"></i>
+                            <i class="fas fa-star" data-value="5" onclick="setRating(5)"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Izohingiz *</label>
+                        <textarea id="reviewText" required placeholder="Bu joy haqida fikringizni yozing..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        ✍️ Izoh qoldirish
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="section-container">
+            <div class="footer-grid">
+                <div>
+                    <h3>🏙️ Mening Shahrim</h3>
+                    <p style="color: #b2bec3;">Shahringizdagi eng yaxshi joylarni kashf eting. Mahalliy aholining tavsiyalari.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3>Kategoriyalar</h3>
+                    <ul>
+                        <li><a href="#">Restoranlar</a></li>
+                        <li><a href="#">Parklar</a></li>
+                        <li><a href="#">Muzeylar</a></li>
+                        <li><a href="#">Ko'ngilochar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Havolalar</h3>
+                    <ul>
+                        <li><a href="#">Biz haqimizda</a></li>
+                        <li><a href="#">Yangi joy qo'shish</a></li>
+                        <li><a href="#">Hamkorlik</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Aloqa</h3>
+                    <ul>
+                        <li style="color: #b2bec3;">📞 +998 90 123 45 67</li>
+                        <li style="color: #b2bec3;">✉️ info@meningshahrim.uz</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mening Shahrim. Barcha huquqlar himoyalangan. ❤️ bilan yaratildi</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== CONTACT MODAL ========== -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('contactModal')">&times;</button>
+            <h3>📞 Biz bilan bog'laning</h3>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label>Ismingiz</label>
+                    <input type="text" required placeholder="Ismingiz">
+                </div>
+                <div class="form-group">
+                    <label>Telefon</label>
+                    <input type="tel" required placeholder="+998 XX XXX XX XX">
+                </div>
+                <div class="form-group">
+                    <label>Xabar</label>
+                    <textarea placeholder="Xabaringiz..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    📨 Yuborish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span>✅</span> <span id="notifText"></span>
+    </div>
+
+    <script src="./script.js">
+   
+    </script>
+</body>
+</html>
